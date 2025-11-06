@@ -1,9 +1,15 @@
 import javax.swing.*;
 import java.awt.event.*;
 import java.awt.*;
+import java.awt.BasicStroke;
 import java.io.*;
 import javax.sound.midi.*;
 import java.util.Stack;
+import java.util.ArrayList;
+import java.util.PriorityQueue;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Map;
 public class Tuixiangzi
 {
 	public static void main(String[] args)
@@ -20,21 +26,21 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 	mainpanel panel;
 	Sound sound;
 	JComboBox jc=new JComboBox();
-	MenuItem renew=new MenuItem("    ÖØĞÂ¿ªÊ¼");
-	MenuItem back=new MenuItem("    »ÚÒ»²½");
-	MenuItem last=new MenuItem("    ÉÏÒ»¹Ø");
-	MenuItem next=new MenuItem("    ÏÂÒ»¹Ø");
-	MenuItem choose=new MenuItem("    Ñ¡¹Ø");
-	MenuItem exit=new MenuItem("    ÍË³ö");
-	MenuItem qin=new MenuItem("    ÇÙÏôºÏ×à");
-	MenuItem po=new MenuItem("    ÅİÅİÌÃ");
-	MenuItem guang=new MenuItem("    ¹àÀº¸ßÊÖ");
-	MenuItem nor=new MenuItem("    Ä¬ÈÏ");
+	MenuItem renew=new MenuItem("    ï¿½ï¿½ï¿½Â¿ï¿½Ê¼");
+	MenuItem back=new MenuItem("    ï¿½ï¿½Ò»ï¿½ï¿½");
+	MenuItem last=new MenuItem("    ï¿½ï¿½Ò»ï¿½ï¿½");
+	MenuItem next=new MenuItem("    ï¿½ï¿½Ò»ï¿½ï¿½");
+	MenuItem choose=new MenuItem("    Ñ¡ï¿½ï¿½");
+	MenuItem exit=new MenuItem("    ï¿½Ë³ï¿½");
+	MenuItem qin=new MenuItem("    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+	MenuItem po=new MenuItem("    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+	MenuItem guang=new MenuItem("    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+	MenuItem nor=new MenuItem("    Ä¬ï¿½ï¿½");
 	MenuItem eye=new MenuItem("    eyes on me");
-	MenuItem about=new MenuItem("    ¹ØÓÚÍÆÏä×Ó...");
+	MenuItem about=new MenuItem("    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...");
 	mainFrame()
 	{
-		super("ÍÆÏä×Óv2.0");
+		super("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½v2.0");
 		setSize(720,720);
 		setVisible(true);
 		setResizable(false);
@@ -43,7 +49,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		Container cont=getContentPane();
 		cont.setLayout(null);
 		cont.setBackground(Color.black);
-		Menu choice=new Menu("    Ñ¡Ïî");
+		Menu choice=new Menu("    Ñ¡ï¿½ï¿½");
 		choice.add(renew);
 		choice.add(last);
 		choice.add(next);
@@ -57,7 +63,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		choose.addActionListener(this);
 		exit.addActionListener(this);
 		back.addActionListener(this);
-		Menu setmuc=new Menu("    ÉèÖÃÒôÀÖ");
+		Menu setmuc=new Menu("    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		setmuc.add(nor);
 		setmuc.add(qin);
 		setmuc.add(po);
@@ -68,7 +74,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		po.addActionListener(this);
 		guang.addActionListener(this);
 		eye.addActionListener(this);
-		Menu help=new Menu("    °ïÖú");
+		Menu help=new Menu("    ï¿½ï¿½ï¿½ï¿½");
 		help.add(about);
 		about.addActionListener(this);
 		MenuBar bar=new MenuBar();
@@ -76,21 +82,21 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		setMenuBar(bar);                                        
 
 		nor.setEnabled(false);
-		lb=new JLabel("»ÒÌ«ÀÇ¹Å±¤ÍÆÏä×Ó£¡",SwingConstants.CENTER);
-		lb2=new JLabel("¸ü»»ÒôÀÖ",SwingConstants.CENTER);
+		lb=new JLabel("ï¿½ï¿½Ì«ï¿½Ç¹Å±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó£ï¿½",SwingConstants.CENTER);
+		lb2=new JLabel("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½",SwingConstants.CENTER);
 		add(lb);add(lb2);
 		lb.setBounds(100,20,400,20);
 		lb.setForeground(Color.white);
 		lb2.setBounds(625,500,55,20);
 		lb2.setForeground(Color.white);
-		btnrenew=new JButton("ÖØÍæ");
-		btnback=new JButton("»ÚÒ»²½");
-		btnlast=new JButton("ÉÏÒ»¹Ø");
-		btnnext=new JButton("ÏÂÒ»¹Ø");
-		btnchoose=new JButton("Ñ¡¹Ø");
-		btnfirst=new JButton("µÚ£±¹Ø");
-		btnover=new JButton("×îÖÕ¹Ø");
-		btnmuc=new JButton("ÒôÀÖ¹Ø");
+		btnrenew=new JButton("ï¿½ï¿½ï¿½ï¿½");
+		btnback=new JButton("ï¿½ï¿½Ò»ï¿½ï¿½");
+		btnlast=new JButton("ï¿½ï¿½Ò»ï¿½ï¿½");
+		btnnext=new JButton("ï¿½ï¿½Ò»ï¿½ï¿½");
+		btnchoose=new JButton("Ñ¡ï¿½ï¿½");
+		btnfirst=new JButton("ï¿½Ú£ï¿½ï¿½ï¿½");
+		btnover=new JButton("ï¿½ï¿½ï¿½Õ¹ï¿½");
+		btnmuc=new JButton("ï¿½ï¿½ï¿½Ö¹ï¿½");
 		add(btnrenew);
 		add(btnlast);
 		add(btnnext);
@@ -114,12 +120,25 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		btnchoose.setBounds(625,400,80,30);
 		btnchoose.addActionListener(this);
 		btnmuc.setBounds(625,450,80,30);
-		btnmuc.addActionListener(this);
-		jc.setBounds(625,530,80,20);
-		jc.addItem("Ä¬ÈÏ");
-		jc.addItem("ÇÙÏôºÏ×à");
-		jc.addItem("ÅİÅİÌÃ");
-		jc.addItem("¹àÀº¸ßÊÖ");
+        btnmuc.addActionListener(this);
+        
+        // æ·»åŠ åœ°å›¾ç¼–è¾‘å™¨æŒ‰é’®
+        JButton btnEditor = new JButton("åœ°å›¾ç¼–è¾‘å™¨");
+        btnEditor.setBounds(625, 500, 80, 30);
+        btnEditor.addActionListener(this);
+        add(btnEditor);
+        
+        // æ·»åŠ è‡ªå®šä¹‰åœ°å›¾æŒ‰é’®
+        JButton btnCustom = new JButton("è‡ªå®šä¹‰åœ°å›¾");
+        btnCustom.setBounds(625, 550, 80, 30);
+        btnCustom.addActionListener(this);
+        add(btnCustom);
+        
+        jc.setBounds(625,600,80,20);
+		jc.addItem("Ä¬ï¿½ï¿½");
+		jc.addItem("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+		jc.addItem("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
+		jc.addItem("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		jc.addItem("eyes on me");
 		jc.addItemListener(this);
 		cont.add(jc);
@@ -145,7 +164,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 			panel.level--;
 			if(panel.level<1)
 			{panel.level++;
-			JOptionPane.showMessageDialog(this,"±¾¹ØÊÇµÚÒ»¹Ø");
+			JOptionPane.showMessageDialog(this,"ï¿½ï¿½ï¿½ï¿½ï¿½Çµï¿½Ò»ï¿½ï¿½");
 			panel.requestFocus();}
 			else 
 			{
@@ -159,7 +178,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 			panel.level++;
 			if(panel.level>panel.maxlevel())
 			{panel.level--;
-			JOptionPane.showMessageDialog(this,"±¾¹ØÒÑÊÇ×îºóÒ»¹Ø");
+			JOptionPane.showMessageDialog(this,"ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½");
 			panel.requestFocus();}
 			else 
 			{
@@ -171,15 +190,15 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 		else if(e.getSource()==exit)System.exit(0);
 		else if(e.getSource()==about)
 		{
-			JOptionPane.showMessageDialog(this, "JAVAÍÆÏä×ÓÓÎÏ·£¡(version 3.0)");
+			JOptionPane.showMessageDialog(this, "JAVAï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½(version 3.0)");
 		}
 		else if(e.getSource()==btnchoose||e.getSource()==choose)
 		{
-			String lel=JOptionPane.showInputDialog(this,"ÇëÊäÈëÄúÒª×ªµ½µÄ¹Ø¿¨ºÅ£º(1~50)");
+			String lel=JOptionPane.showInputDialog(this,"ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òª×ªï¿½ï¿½ï¿½Ä¹Ø¿ï¿½ï¿½Å£ï¿½(1~50)");
 			panel.level=Integer.parseInt(lel);
 			panel.remove();
 			if(panel.level>panel.maxlevel()||panel.level<1)
-			{JOptionPane.showMessageDialog(this, "Ã»ÓĞÕâÒ»¹Ø£¡£¡£¡");panel.requestFocus();}
+			{JOptionPane.showMessageDialog(this, "Ã»ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ø£ï¿½ï¿½ï¿½ï¿½ï¿½");panel.requestFocus();}
 			else
 				{
 				panel.Tuixiangzi(panel.level);
@@ -206,18 +225,18 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 			if(sound.isplay())
 			{
 				sound.mystop();
-				btnmuc.setLabel("ÒôÀÖ¿ª");
+				btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¿ï¿½");
 			}
 			else 
 			{
 				sound.loadSound();
-				btnmuc.setLabel("ÒôÀÖ¹Ø");
+				btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 			}
 			panel.requestFocus();
 		}
 		else if(e.getSource()==btnback||e.getSource()==back)
 		{
-			if(panel.isMystackEmpty())JOptionPane.showMessageDialog(this, "Äú»¹Î´ÒÆ¶¯£¡£¡£¡");
+			if(panel.isMystackEmpty())JOptionPane.showMessageDialog(this, "ï¿½ï¿½ï¿½ï¿½Î´ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 			else
 			{
 				switch(panel.back())
@@ -233,6 +252,19 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 				}
 			}
 			panel.requestFocus();
+		}
+		else if(e.getSource() instanceof JButton && ((JButton)e.getSource()).getText().equals("åœ°å›¾ç¼–è¾‘å™¨"))
+		{
+			new MapEditor();
+		}
+		else if(e.getSource() instanceof JButton && ((JButton)e.getSource()).getText().equals("è‡ªå®šä¹‰åœ°å›¾"))
+		{
+			String fileName = JOptionPane.showInputDialog(this, "è¯·è¾“å…¥è‡ªå®šä¹‰åœ°å›¾æ–‡ä»¶åï¼š");
+			if(fileName != null && !fileName.isEmpty())
+			{
+				panel.loadCustomMap("custom_" + fileName);
+				panel.requestFocus();
+			}
 		}
 		else if(e.getSource()==nor)
 		{
@@ -267,7 +299,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 					 if(sound.isplay())
 					 sound.mystop();
 					 sound.loadSound();
-					 btnmuc.setLabel("ÒôÀÖ¹Ø");
+					 btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 					 nor.setEnabled(false);
 					 qin.setEnabled(true);
 					 guang.setEnabled(true);
@@ -277,7 +309,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 					 if(sound.isplay())
 					 sound.mystop();
 					 sound.loadSound();
-					 btnmuc.setLabel("ÒôÀÖ¹Ø");
+					 btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 					 nor.setEnabled(true);
 					 qin.setEnabled(false);
 					 guang.setEnabled(true);
@@ -287,7 +319,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 					if(sound.isplay())
 					sound.mystop();
 					sound.loadSound();
-					btnmuc.setLabel("ÒôÀÖ¹Ø");
+					btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 					nor.setEnabled(true);
 					qin.setEnabled(true);
 					guang.setEnabled(true);
@@ -297,7 +329,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 					if(sound.isplay())
 					sound.mystop();
 					sound.loadSound();
-					btnmuc.setLabel("ÒôÀÖ¹Ø");
+					btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 					nor.setEnabled(true);
 					qin.setEnabled(true);
 					guang.setEnabled(false);
@@ -307,7 +339,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 					if(sound.isplay())
 					sound.mystop();
 					sound.loadSound();
-					btnmuc.setLabel("ÒôÀÖ¹Ø");
+					btnmuc.setLabel("ï¿½ï¿½ï¿½Ö¹ï¿½");
 					nor.setEnabled(true);
 					qin.setEnabled(true);
 					guang.setEnabled(true);
@@ -317,7 +349,7 @@ class mainFrame extends JFrame implements ActionListener,ItemListener
 	}
 }
 
-class mainpanel extends JPanel implements KeyListener
+class mainpanel extends JPanel implements KeyListener, MouseListener
 {
 	int max=50;
 	int[][] map,maptmp;
@@ -328,16 +360,33 @@ class mainpanel extends JPanel implements KeyListener
 	int len=30;
 	public int level=1;
 	Stack mystack=new Stack();
+	
+	// è·¯å¾„è§„åˆ’ç›¸å…³
+	private Timer autoPathTimer;
+	private boolean showPath;
+	private ArrayList<int[]> path;
+	private final int TIMEOUT = 5000; // 5ç§’è¶…æ—¶
+	
 	mainpanel()
 	{	
 		setBounds(15,50,600,600);
 		setBackground(Color.white);
 		addKeyListener(this);
+		addMouseListener(this);
 		myImage=new Image[10];
 		for(int i=0; i<10; i++)
 		{
 		    myImage[i] = Toolkit.getDefaultToolkit().getImage("pic\\"+i+".gif");
 		}
+		
+		// åˆå§‹åŒ–è‡ªåŠ¨è·¯å¾„æç¤ºå®šæ—¶å™¨
+		autoPathTimer = new Timer(TIMEOUT, new ActionListener() {
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				calculateAndShowPath();
+			}
+		});
+		autoPathTimer.setRepeats(false);
 		
 		setVisible(true);
 	}
@@ -352,6 +401,18 @@ class mainpanel extends JPanel implements KeyListener
 		maptmp=Levelmaptmp.getmap();
 		repaint();
 	}
+	
+	// åŠ è½½è‡ªå®šä¹‰åœ°å›¾
+	void loadCustomMap(String fileName)
+	{
+		Levelmap=new Readmap(fileName);
+		Levelmaptmp=new Readmap(fileName);
+		map=Levelmap.getmap();
+		manX=Levelmap.getmanX();
+		manY=Levelmap.getmanY();
+		maptmp=Levelmaptmp.getmap();
+		repaint();
+	}
 	int maxlevel(){return max;}
 
 	public void paint(Graphics g)
@@ -360,12 +421,34 @@ class mainpanel extends JPanel implements KeyListener
 			for(int j=0; j<20; j++)
 		    {
 			    g.drawImage(myImage[map[j][i]],i*len,j*len,this);
-			}		
+			}	
 		g.setColor(new Color(0,0,0));
-		g.setFont(new Font("¿¬Ìå_2312",Font.BOLD,30));
-		g.drawString("µÚ",240,40);
+		g.setFont(new Font("ï¿½ï¿½ï¿½ï¿½_2312",Font.BOLD,30));
+		g.drawString("ï¿½ï¿½",240,40);
 		g.drawString(String.valueOf(level),310,40);
-		g.drawString("²ã",360,40);
+		g.drawString("ï¿½ï¿½",360,40);
+		
+		// ç»˜åˆ¶è·¯å¾„
+		if (showPath && path != null && path.size() > 1) {
+			Graphics2D g2d = (Graphics2D) g;
+			g2d.setColor(new Color(255, 0, 0, 150));
+			g2d.setStroke(new BasicStroke(3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			
+			for (int i = 0; i < path.size() - 1; i++) {
+				int[] current = path.get(i);
+				int[] next = path.get(i + 1);
+				
+				int x1 = current[0] * len + len / 2;
+				int y1 = current[1] * len + len / 2;
+				int x2 = next[0] * len + len / 2;
+				int y2 = next[1] * len + len / 2;
+				
+				g2d.drawLine(x1, y1, x2, y2);
+			}
+			
+			// é‡ç½®è·¯å¾„æ˜¾ç¤º
+			showPath = false;
+		}
 	}
 
 	public void keyPressed(KeyEvent e)
@@ -376,12 +459,12 @@ class mainpanel extends JPanel implements KeyListener
 		if(e.getKeyCode()==KeyEvent.VK_RIGHT){moveright();}
 		if(iswin())
 		{
-			if(level==max){JOptionPane.showMessageDialog(this, "¹§Ï²ÄúÍ¨¹ı×îºóÒ»¹Ø£¡£¡£¡");}
+			if(level==max){JOptionPane.showMessageDialog(this, "ï¿½ï¿½Ï²ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ø£ï¿½ï¿½ï¿½ï¿½ï¿½");}
 			else
 			{
-				String msg="¹§Ï²ÄúÍ¨¹ıµÚ"+level+"¹Ø!!!\nÊÇ·ñÒª½øÈëÏÂÒ»¹Ø£¿";
+				String msg="ï¿½ï¿½Ï²ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½"+level+"ï¿½ï¿½!!!\nï¿½Ç·ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Ø£ï¿½";
 				int type=JOptionPane.YES_NO_OPTION;
-				String title="¹§Ï²¹ı¹Ø£¡";
+				String title="ï¿½ï¿½Ï²ï¿½ï¿½ï¿½Ø£ï¿½";
 				int choice=0;
 				choice=JOptionPane.showConfirmDialog(null,msg,title,type);
 				if(choice==1)System.exit(0);
@@ -403,8 +486,335 @@ class mainpanel extends JPanel implements KeyListener
 
 	void remove(){mystack.removeAllElements();}
 	
-	void moveup()
+	void backup(int t)
 	{
+		int n=t;
+		if(n==10)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=4;
+			}
+			else map[manY][manX]=2;
+		}
+		else if(n==11)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=9;
+			}
+			else map[manY][manX]=3;
+			if(maptmp[manY-1][manX]==4||maptmp[manY-1][manX]==9)
+			{
+				map[manY-1][manX]=4;
+			}
+			else map[manY-1][manX]=2;
+		}
+		map[manY+1][manX]=8;
+		repaint();manY++;
+	}
+
+	void backdown(int t)
+	{
+		int n=t;
+		if(n==20)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=4;
+			}
+			else map[manY][manX]=2;
+		}
+		else if(n==21)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=9;
+			}
+			else map[manY][manX]=3;
+			if(maptmp[manY+1][manX]==4||maptmp[manY+1][manX]==9)
+			{
+				map[manY+1][manX]=4;
+			}
+			else map[manY+1][manX]=2;
+		}
+		map[manY-1][manX]=5;
+		repaint();manY--;
+	}
+
+	void backleft(int t)
+	{
+		int n=t;
+		if(n==30)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=4;
+			}
+			else map[manY][manX]=2;
+		}
+		else if(n==31)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=9;
+			}
+			else map[manY][manX]=3;
+			if(maptmp[manY][manX-1]==4||maptmp[manY][manX-1]==9)
+			{
+				map[manY][manX-1]=4;
+			}
+			else map[manY][manX-1]=2;
+		}
+		map[manY][manX+1]=6;
+		repaint();manX++;
+	}
+
+	void backright(int t)
+	{
+		int n=t;
+		if(n==40)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=4;
+			}
+			else map[manY][manX]=2;
+		}
+		else if(n==41)
+		{
+			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
+			{
+				map[manY][manX]=9;
+			}
+			else map[manY][manX]=3;
+			if(maptmp[manY][manX+1]==4||maptmp[manY][manX+1]==9)
+			{
+				map[manY][manX+1]=4;
+			}
+			else map[manY][manX+1]=2;
+		}
+		map[manY][manX-1]=7;
+		repaint();manX--;
+	}
+
+	// è·¯å¾„è§„åˆ’ï¼šA*ç®—æ³•
+	private ArrayList<int[]> findPath(int startX, int startY, int endX, int endY) {
+		// æ–¹å‘æ•°ç»„ï¼šä¸Šã€ä¸‹ã€å·¦ã€å³
+		int[][] directions = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+		
+		// ä¼˜å…ˆé˜Ÿåˆ—ï¼šfå€¼å°çš„èŠ‚ç‚¹ä¼˜å…ˆ
+		PriorityQueue<Node> openList = new PriorityQueue<>(Comparator.comparingInt(n -> n.f));
+		Map<String, Node> openMap = new HashMap<>();
+		Map<String, Node> closedMap = new HashMap<>();
+		
+		// åˆ›å»ºèµ·ç‚¹èŠ‚ç‚¹
+		Node startNode = new Node(startX, startY, 0, heuristic(startX, startY, endX, endY), null);
+		openList.add(startNode);
+		openMap.put(startX + "," + startY, startNode);
+		
+		while (!openList.isEmpty()) {
+			Node current = openList.poll();
+			openMap.remove(current.x + "," + current.y);
+			closedMap.put(current.x + "," + current.y, current);
+			
+			// åˆ°è¾¾ç»ˆç‚¹
+			if (current.x == endX && current.y == endY) {
+				return reconstructPath(current);
+			}
+			
+			// æ¢ç´¢å››ä¸ªæ–¹å‘
+			for (int[] dir : directions) {
+				int newX = current.x + dir[0];
+				int newY = current.y + dir[1];
+				
+				// æ£€æŸ¥è¾¹ç•Œå’Œéšœç¢ç‰©
+				if (newX < 0 || newX >= 20 || newY < 0 || newY >= 20) continue;
+				if (map[newY][newX] == 1) continue; // å¢™
+				if (map[newY][newX] == 3 || map[newY][newX] == 9) continue; // ç®±å­
+				
+				String key = newX + "," + newY;
+				if (closedMap.containsKey(key)) continue;
+				
+				int g = current.g + 1;
+				int h = heuristic(newX, newY, endX, endY);
+				int f = g + h;
+				
+				Node neighbor = openMap.get(key);
+				if (neighbor == null) {
+					neighbor = new Node(newX, newY, g, h, current);
+					openList.add(neighbor);
+					openMap.put(key, neighbor);
+				} else if (g < neighbor.g) {
+					// æ›´æ–°æ›´ä¼˜çš„è·¯å¾„
+					neighbor.g = g;
+					neighbor.f = f;
+					neighbor.parent = current;
+					openList.remove(neighbor);
+					openList.add(neighbor);
+				}
+			}
+		}
+		
+		return null; // æ²¡æœ‰æ‰¾åˆ°è·¯å¾„
+	}
+	
+	// å¯å‘å‡½æ•°ï¼šæ›¼å“ˆé¡¿è·ç¦»
+	private int heuristic(int x1, int y1, int x2, int y2) {
+		return Math.abs(x1 - x2) + Math.abs(y1 - y2);
+	}
+	
+	// é‡æ„è·¯å¾„
+	private ArrayList<int[]> reconstructPath(Node node) {
+		ArrayList<int[]> path = new ArrayList<>();
+		while (node != null) {
+			path.add(0, new int[]{node.x, node.y});
+			node = node.parent;
+		}
+		return path;
+	}
+	
+	// è®¡ç®—å¹¶æ˜¾ç¤ºæœ€ä¼˜è·¯å¾„
+	private void calculateAndShowPath() {
+		// ç®€å•å®ç°ï¼šæ‰¾åˆ°æœ€è¿‘çš„ç®±å­å¹¶æ˜¾ç¤ºè·¯å¾„
+		// å®é™…åº”å®ç°æ›´æ™ºèƒ½çš„è·¯å¾„è§„åˆ’
+		int targetX = -1, targetY = -1;
+		int minDistance = Integer.MAX_VALUE;
+		
+		// æ‰¾åˆ°æœ€è¿‘çš„ç®±å­
+		for (int i = 0; i < 20; i++) {
+			for (int j = 0; j < 20; j++) {
+				if (map[i][j] == 3 || map[i][j] == 9) {
+					int distance = heuristic(manX, manY, j, i);
+					if (distance < minDistance) {
+						minDistance = distance;
+						targetX = j;
+						targetY = i;
+					}
+				}
+			}
+		}
+		
+		if (targetX != -1 && targetY != -1) {
+			path = findPath(manX, manY, targetX, targetY);
+			if (path != null && path.size() > 1) {
+				showPath = true;
+				repaint();
+			}
+		}
+	}
+	
+	// è‡ªåŠ¨ç§»åŠ¨è§’è‰²
+	private void autoMove(ArrayList<int[]> path) {
+		if (path == null || path.size() <= 1) return;
+		
+		// åˆ›å»ºå®šæ—¶å™¨æ¥é€æ­¥ç§»åŠ¨è§’è‰²
+		Timer moveTimer = new Timer(200, new ActionListener() {
+			int index = 1;
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				if (index >= path.size()) {
+					((Timer) e.getSource()).stop();
+					return;
+				}
+				
+				int[] nextPos = path.get(index);
+				int dx = nextPos[0] - manX;
+				int dy = nextPos[1] - manY;
+				
+				// æ¨¡æ‹ŸæŒ‰é”®ç§»åŠ¨
+				if (dx == 1) moveright();
+				else if (dx == -1) moveleft();
+				else if (dy == 1) movedown();
+				else if (dy == -1) moveup();
+				
+				index++;
+				
+				// æ£€æŸ¥æ˜¯å¦èƒœåˆ©
+				if (iswin()) {
+					((Timer) e.getSource()).stop();
+				}
+			}
+		});
+		moveTimer.start();
+	}
+	
+	// èŠ‚ç‚¹ç±»ç”¨äºA*ç®—æ³•
+	private class Node {
+		int x, y;
+		int g, h, f;
+		Node parent;
+		
+		Node(int x, int y, int g, int h, Node parent) {
+			this.x = x;
+			this.y = y;
+			this.g = g;
+			this.h = h;
+			this.f = g + h;
+			this.parent = parent;
+		}
+	}
+	
+	// ä¿®æ”¹paintæ–¹æ³•ä»¥ç»˜åˆ¶è·¯å¾„
+	@Override
+	public void paint(Graphics g) {
+		for(int i=0; i<20; i++)
+			for(int j=0; j<20; j++)
+		    {
+				g.drawImage(myImage[map[j][i]],i*len,j*len,this);
+			}	
+		g.setColor(new Color(0,0,0));
+		g.setFont(new Font("ï¿½ï¿½ï¿½ï¿½_2312",Font.BOLD,30));
+		g.drawString("ï¿½ï¿½",240,40);
+		g.drawString(String.valueOf(level),310,40);
+		g.drawString("ï¿½ï¿½",360,40);
+		
+		// ç»˜åˆ¶è·¯å¾„
+		if (showPath && path != null && path.size() > 1) {
+			Graphics2D g2d = (Graphics2D) g;
+			g2d.setColor(new Color(255, 0, 0, 150));
+			g2d.setStroke(new BasicStroke(3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			
+			for (int i = 0; i < path.size() - 1; i++) {
+				int[] current = path.get(i);
+				int[] next = path.get(i + 1);
+				
+				int x1 = current[0] * len + len / 2;
+				int y1 = current[1] * len + len / 2;
+				int x2 = next[0] * len + len / 2;
+				int y2 = next[1] * len + len / 2;
+				
+				g2d.drawLine(x1, y1, x2, y2);
+			}
+			
+			// é‡ç½®è·¯å¾„æ˜¾ç¤º
+			showPath = false;
+		}
+	}
+	
+	// é¼ æ ‡ç‚¹å‡»äº‹ä»¶ï¼šè‡ªåŠ¨å¯»è·¯åˆ°ç‚¹å‡»ä½ç½®
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		int x = e.getX() / len;
+		int y = e.getY() / len;
+		
+		// æ£€æŸ¥ç‚¹å‡»ä½ç½®æ˜¯å¦å¯è¾¾
+		ArrayList<int[]> path = findPath(manX, manY, x, y);
+		if (path != null && path.size() > 1) {
+			autoMove(path);
+		}
+	}
+	
+	// é‡ç½®å®šæ—¶å™¨
+	private void resetTimer() {
+		autoPathTimer.restart();
+	}
+	
+	// é‡å†™ç§»åŠ¨æ–¹æ³•ä»¥é‡ç½®å®šæ—¶å™¨
+	void moveup() {
+		resetTimer();
+		// åŸå§‹çš„moveupä»£ç 
 		if(map[manY-1][manX]==2||map[manY-1][manX]==4)
 		{
 			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
@@ -463,36 +873,9 @@ class mainpanel extends JPanel implements KeyListener
 		}
 	}
 	
-	void backup(int t)
-	{
-		int n=t;
-		if(n==10)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=4;
-			}
-			else map[manY][manX]=2;
-		}
-		else if(n==11)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=9;
-			}
-			else map[manY][manX]=3;
-			if(maptmp[manY-1][manX]==4||maptmp[manY-1][manX]==9)
-			{
-				map[manY-1][manX]=4;
-			}
-			else map[manY-1][manX]=2;
-		}
-		map[manY+1][manX]=8;
-		repaint();manY++;
-	}
-
-	void movedown()
-	{
+	void movedown() {
+		resetTimer();
+		// åŸå§‹çš„movedownä»£ç 
 		if(map[manY+1][manX]==2||map[manY+1][manX]==4)
 		{
 			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
@@ -550,37 +933,10 @@ class mainpanel extends JPanel implements KeyListener
 			map[manY][manX]=5;repaint();
 		}
 	}
-
-	void backdown(int t)
-	{
-		int n=t;
-		if(n==20)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=4;
-			}
-			else map[manY][manX]=2;
-		}
-		else if(n==21)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=9;
-			}
-			else map[manY][manX]=3;
-			if(maptmp[manY+1][manX]==4||maptmp[manY+1][manX]==9)
-			{
-				map[manY+1][manX]=4;
-			}
-			else map[manY+1][manX]=2;
-		}
-		map[manY-1][manX]=5;
-		repaint();manY--;
-	}
-
-	void moveleft()
-	{
+	
+	void moveleft() {
+		resetTimer();
+		// åŸå§‹çš„moveleftä»£ç 
 		if(map[manY][manX-1]==2||map[manY][manX-1]==4)
 		{
 			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
@@ -638,37 +994,10 @@ class mainpanel extends JPanel implements KeyListener
 			map[manY][manX]=6;repaint();
 		}
 	}
-
-	void backleft(int t)
-	{
-		int n=t;
-		if(n==30)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=4;
-			}
-			else map[manY][manX]=2;
-		}
-		else if(n==31)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=9;
-			}
-			else map[manY][manX]=3;
-			if(maptmp[manY][manX-1]==4||maptmp[manY][manX-1]==9)
-			{
-				map[manY][manX-1]=4;
-			}
-			else map[manY][manX-1]=2;
-		}
-		map[manY][manX+1]=6;
-		repaint();manX++;
-	}
-
-	void moveright()
-	{
+	
+	void moveright() {
+		resetTimer();
+		// åŸå§‹çš„moverightä»£ç 
 		if(map[manY][manX+1]==2||map[manY][manX+1]==4)
 		{			
 			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
@@ -726,35 +1055,17 @@ class mainpanel extends JPanel implements KeyListener
 			map[manY][manX]=7;repaint();
 		}
 	}
-
-	void backright(int t)
-	{
-		int n=t;
-		if(n==40)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=4;
-			}
-			else map[manY][manX]=2;
-		}
-		else if(n==41)
-		{
-			if(maptmp[manY][manX]==4||maptmp[manY][manX]==9)
-			{
-				map[manY][manX]=9;
-			}
-			else map[manY][manX]=3;
-			if(maptmp[manY][manX+1]==4||maptmp[manY][manX+1]==9)
-			{
-				map[manY][manX+1]=4;
-			}
-			else map[manY][manX+1]=2;
-		}
-		map[manY][manX-1]=7;
-		repaint();manX--;
-	}
-
+	
+	// é¼ æ ‡äº‹ä»¶æ¥å£æ–¹æ³•
+	@Override
+	public void mousePressed(MouseEvent e) {}
+	@Override
+	public void mouseReleased(MouseEvent e) {}
+	@Override
+	public void mouseEntered(MouseEvent e) {}
+	@Override
+	public void mouseExited(MouseEvent e) {}
+	
 	boolean iswin()
 	{
 		boolean num=false;
@@ -802,6 +1113,8 @@ class Readmap
 	BufferedReader br;
 	String bb="";
 	int[] x;int c=0;
+	
+	// åŠ è½½å†…ç½®åœ°å›¾
 	Readmap(int k)
 	{
 		level=k;
@@ -816,6 +1129,29 @@ class Readmap
 		{
 			System.out.println(e);
 		}
+		loadMap();
+	}
+	
+	// åŠ è½½è‡ªå®šä¹‰åœ°å›¾
+	Readmap(String fileName)
+	{
+		String s;
+		try
+		{
+			File f=new File("maps\\"+fileName+".map");
+			r=new FileReader(f);
+			br=new BufferedReader(r);
+		}
+		catch (IOException e)
+		{
+			System.out.println(e);
+		}
+		loadMap();
+	}
+	
+	private void loadMap()
+	{
+		String s;
 		try
 		{
 			while ((s=br.readLine())!=null)
@@ -839,12 +1175,13 @@ class Readmap
 				mymap[i][j]=x[c];
 		        if(mymap[i][j]==5)
 		        {
-					mx=j;my=i;
+				mx=j;my=i;
 		        }
 		        c++;
 		    }
 	    }
 	}
+	
 	int[][] getmap(){return mymap;}
 	int getmanX(){return mx;}
 	int getmanY(){return my;}
